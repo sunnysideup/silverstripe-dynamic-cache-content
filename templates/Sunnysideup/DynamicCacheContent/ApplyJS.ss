@@ -1,5 +1,5 @@
 <script>
-window.IsFlush = '$IsFlush' // This is a placeholder for the actual value
+window.IsFlush = '{$IsFlush.JS}' // This is a placeholder for the actual value
 
 
 const dynamicCacheContent = providedPersonalData => {
@@ -162,9 +162,9 @@ const dynamicCacheContent = providedPersonalData => {
     const { universal, personalised } = await fetchSiteWideData(
       ...[
         '$ID',
-        '$ActionForDynamicCaching',
-        '$IDForDynamicCaching',
-        '$OtherIDForDynamicCaching'
+        '{$ActionForDynamicCaching.JS}',
+        '{$IDForDynamicCaching.JS}',
+        '{$OtherIDForDynamicCaching.JS}'
       ]
     )
 
