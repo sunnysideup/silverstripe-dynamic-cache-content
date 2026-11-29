@@ -45,9 +45,7 @@ class SiteWideDataProvider
 
     private static function getSiteWideDataClassesWhoProvide(): array
     {
-        if (self::$siteWideDataClasses === null) {
-            self::$siteWideDataClasses = ClassInfo::implementorsOf(SiteWideDataProviderInterface::class);
-        }
+        self::$siteWideDataClasses ??= ClassInfo::implementorsOf(SiteWideDataProviderInterface::class);
 
         return self::$siteWideDataClasses;
     }
