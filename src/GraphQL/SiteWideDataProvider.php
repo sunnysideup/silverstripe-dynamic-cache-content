@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\DynamicCacheContent\GraphQL;
 
+use SilverStripe\Control\Middleware\HTTPCacheControlMiddleware;
 use InvalidArgumentException;
 use SilverStripe\Core\ClassInfo;
 use SilverStripe\Security\SecurityToken;
@@ -15,8 +16,18 @@ class SiteWideDataProvider
         array $context,
         mixed $info
     ): string {
+        HTTPCacheControlMiddleware::singleton()->disableCache(true);
         $initialData = [
-            '$securityToken' => SecurityToken::inst()->getValue(),
+            'form.enable-after-adding-security-id input[name="SecurityID"]' => [
+                'attrs' => [
+                    'value' => SecurityToken::inst()->getValue(),
+                ],
+            ],
+            'form.enable-after-adding-security-id' => [
+                'attrs' => [
+                    'disabled' => null,
+                ],
+            ],
         ];
         return self::buildData('resolvePersonalisedData', $obj, $args, $context, $info, $initialData);
     }
@@ -34,9 +45,7 @@ class SiteWideDataProvider
 
     private static function getSiteWideDataClassesWhoProvide(): array
     {
-        if (self::$siteWideDataClasses === null) {
-            self::$siteWideDataClasses = ClassInfo::implementorsOf(SiteWideDataProviderInterface::class);
-        }
+        self::$siteWideDataClasses ??= ClassInfo::implementorsOf(SiteWideDataProviderInterface::class);
 
         return self::$siteWideDataClasses;
     }
